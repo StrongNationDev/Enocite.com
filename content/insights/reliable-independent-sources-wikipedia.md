@@ -14,6 +14,8 @@ services:
 related:
   - what-makes-a-subject-eligible-for-wikipedia
   - wikipedia-draft-declined
+  - find-independent-sources-wikipedia
+  - press-releases-wikipedia-notability
 references:
   - label: "Wikipedia:Reliable sources"
     url: "https://en.wikipedia.org/wiki/Wikipedia:Reliable_sources"
@@ -54,6 +56,8 @@ Secondary sources analyze, interpret, or contextualize information rather than m
 A release written by an organization remains subject-controlled material when copied by another outlet without meaningful independent reporting. A publication page can therefore look like “press coverage” while offering little independent discussion.
 
 Check for signs of original editorial work: who is named as the author, whether the text is substantially the organization’s announcement, whether the outlet adds reporting or analysis, and whether the article develops the subject beyond a brief mention. These checks are clues, not a mechanical scoring system.
+
+For a research workflow to find candidate coverage, see [how to find independent sources](/insights/find-independent-sources-wikipedia/). The focused guide to [press releases and notability](/insights/press-releases-wikipedia-notability/) explains why republication does not automatically make a source independent.
 
 ## Match each citation to the claim
 

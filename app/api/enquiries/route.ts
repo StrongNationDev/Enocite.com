@@ -9,6 +9,7 @@ import { serviceOptions } from "@/lib/service-options";
 const bodyLimit = 12_000;
 const rateWindowMs = 15 * 60 * 1000;
 const rateLimit = 5;
+const officialEnquiryRecipient = "reachout@enocite.com";
 const requestCounts = new Map<string, { count: number; resetAt: number }>();
 
 function jsonResponse(
@@ -54,15 +55,16 @@ function isRateLimited(request: NextRequest) {
   return false;
 }
 
-function formatEnquiry(enquiry: Enquiry) {
+function formatEnquiry(enquiry: Enquiry, submittedAt: Date) {
   const service =
     serviceOptions.find((option) => option.value === enquiry.service)?.label ??
     enquiry.service;
   return [
-    `Name: ${enquiry.name}`,
-    `Email: ${enquiry.email}`,
+    `Submitted at (UTC): ${submittedAt.toISOString()}`,
+    `Client name: ${enquiry.name}`,
+    `Client email: ${enquiry.email}`,
     `Service: ${service}`,
-    `Subject or organisation: ${enquiry.organisation}`,
+    `Organisation or subject: ${enquiry.organisation || "Not provided"}`,
     `Preferred contact: ${enquiry.preferredContact}`,
     `Project description:\n${enquiry.message}`,
     `Existing article URL: ${enquiry.articleUrl || "Not provided"}`,
@@ -178,21 +180,39 @@ export async function POST(request: NextRequest) {
   }
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const to = process.env.ENQUIRY_TO_EMAIL?.trim();
+  const configuredTo = process.env.ENQUIRY_TO_EMAIL?.trim().toLowerCase();
+  const to = configuredTo ?? officialEnquiryRecipient;
   const from = process.env.ENQUIRY_FROM_EMAIL?.trim();
+  const configurationErrors: string[] = [];
+  if (!apiKey) configurationErrors.push("RESEND_API_KEY is missing");
+  if (!configuredTo) {
+    configurationErrors.push("ENQUIRY_TO_EMAIL is missing");
+  } else if (configuredTo !== officialEnquiryRecipient) {
+    configurationErrors.push(
+      `ENQUIRY_TO_EMAIL must be ${officialEnquiryRecipient}`,
+    );
+  }
+  if (!from) {
+    configurationErrors.push("ENQUIRY_FROM_EMAIL is missing");
+  } else if (!isValidEmailAddress(from) || /[\r\n]/.test(from)) {
+    configurationErrors.push("ENQUIRY_FROM_EMAIL must be a valid sender address");
+  }
+
   if (
+    configurationErrors.length > 0 ||
     !apiKey ||
-    !to ||
-    !from ||
-    !isValidEmailAddress(to) ||
-    !isValidEmailAddress(from) ||
-    /[\r\n]/.test(from)
+    !configuredTo ||
+    !from
   ) {
-    console.error("Enquiry delivery is not configured.");
+    const diagnostic =
+      configurationErrors.join("; ") || "Provider configuration is incomplete";
+    console.error(
+      `Enquiry delivery configuration error: ${diagnostic}.`,
+    );
     return jsonResponse(
       {
         message:
-          "The enquiry service is not available yet. Your message was not confirmed as sent. Please try again later.",
+          "The enquiry service is not configured yet, so your message was not sent. Please email reachout@enocite.com or contact us on WhatsApp.",
       },
       503,
     );
@@ -201,7 +221,7 @@ export async function POST(request: NextRequest) {
   const serviceLabel =
     serviceOptions.find((option) => option.value === enquiry.service)?.label ??
     enquiry.service;
-  const details = formatEnquiry(enquiry);
+  const details = formatEnquiry(enquiry, new Date());
   const internalSent = await sendEmail(
     apiKey,
     from,

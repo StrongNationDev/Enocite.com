@@ -16,10 +16,10 @@ export default function Footer() {
             >
               <Image
                 className="brand-logo"
-                src="/images/brand/enocite-logo.svg"
-                alt="ENOCITE — Wikipedia research and editorial services"
+                src="/images/brand/original-enocite-logo.svg"
+                alt="ENOCITE logo"
                 width={600}
-                height={120}
+                height={573}
                 unoptimized
               />
             </Link>
@@ -82,13 +82,22 @@ export default function Footer() {
               <li>
                 <Link href="/contact/">Contact ENOCITE</Link>
               </li>
-              {siteConfig.contactEmail && (
-                <li>
-                  <a href={`mailto:${siteConfig.contactEmail}`}>
-                    {siteConfig.contactEmail}
+              <li>
+                <a href={`mailto:${siteConfig.contactEmail}`}>
+                  Email ENOCITE: {siteConfig.contactEmail}
+                </a>
+              </li>
+              {siteConfig.whatsappContacts.map((contact) => (
+                <li key={contact.href}>
+                  <a
+                    href={contact.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {contact.label}: {contact.displayNumber}
                   </a>
                 </li>
-              )}
+              ))}
               <li>
                 <Link href="/how-it-works/">How it works</Link>
               </li>

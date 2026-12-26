@@ -44,9 +44,9 @@ export async function generateMetadata({
       images: [
         {
           url: socialImage,
-          width: 1200,
-          height: 630,
-          alt: `ENOCITE ${service.title.toLowerCase()} service`,
+          width: 600,
+          height: 573,
+          alt: "ENOCITE official logo",
         },
       ],
     },

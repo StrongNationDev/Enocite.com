@@ -85,13 +85,17 @@ Run a production build with `npm run build`, then serve it with `npm start`.
   canonical production origin. Canonical, Open Graph, social-preview,
   structured-data and sitemap URLs use this value; Vercel preview deployments
   are excluded from indexing by `robots.txt` and page metadata.
-- The full horizontal logo, compact symbol, PNG exports, favicon and social
-  preview are in `public/images/brand/`. The header and footer use the full
-  lockup; the standalone symbol is used for the favicon.
+- The supplied `public/images/brand/original-enocite-logo.svg` is used in the
+  header, footer and Organization structured data. The App Router's
+  `app/favicon.ico`, `app/icon.svg` and `app/apple-icon.png` match the supplied
+  brand-directory favicon, SVG and PNG assets byte-for-byte; Next.js discovers
+  them automatically. Other logo variants remain untouched in the asset
+  directory.
 - DM Sans and DM Serif Display are self-hosted and loaded with `next/font` to
   avoid runtime font requests and reduce layout shifts.
-- Set `CONTACT_EMAIL` only when a business email address is confirmed; no
-  physical address is configured.
+- The official contact channels are `reachout@enocite.com` and the two
+  WhatsApp links shown on the contact page and footer. No phone-call number or
+  office address is configured.
 - Privacy and terms content must be reviewed and completed before collecting
   personal information or relying on the terms for paid engagements. Confirm
   the data controller, privacy contact, retention schedule, lawful basis,
@@ -105,10 +109,10 @@ Copy `.env.example` to `.env.local` for local work and fill in the values:
 
 - `RESEND_API_KEY`: a server-only Resend API key. Never use a `NEXT_PUBLIC_`
   prefix.
-- `ENQUIRY_TO_EMAIL`: the monitored inbox that receives new enquiries.
+- `ENQUIRY_TO_EMAIL`: set exactly to `reachout@enocite.com`; the API rejects
+  another destination to prevent misrouting enquiries.
 - `ENQUIRY_FROM_EMAIL`: an email address on a sending domain verified in
-  Resend.
-- `CONTACT_EMAIL`: optional public contact address shown by the site.
+  Resend. It is the ENOCITE sender, never the client's address.
 - `SITE_URL`: optional canonical site origin.
 - `NEXT_PUBLIC_GA_MEASUREMENT_ID`: optional GA4 web-stream measurement ID
   (`G-...`). It is public configuration, not a secret. GA is disabled unless
@@ -120,14 +124,33 @@ Copy `.env.example` to `.env.local` for local work and fill in the values:
 
 For Vercel, add `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL` and
 `ENQUIRY_FROM_EMAIL` under **Project → Settings → Environment Variables** for
-the desired environments, then redeploy. Add `CONTACT_EMAIL` if ENOCITE wants
-to display a direct email address. Keep all secrets server-side. Do not enable
-real enquiries until the provider account and sender domain are verified, the
-destination inbox is monitored, the privacy notice is reviewed, and a real
-end-to-end test has succeeded using an owner-controlled test address.
+the desired environments, then redeploy. Keep the API key server-only. The
+site uses Resend's HTTP API directly; it has no competing email integration
+or provider SDK dependency. Owner setup:
+
+1. Create a Resend account and add a domain that ENOCITE controls.
+2. Add the exact SPF/DKIM DNS records Resend provides; wait for its dashboard
+   to show the domain as verified. Do not guess or substitute DNS values.
+3. Create a server-side API key with email-sending access. Keep it out of
+   `NEXT_PUBLIC_*` variables, source files and client code.
+4. Set `ENQUIRY_TO_EMAIL=reachout@enocite.com` and set
+   `ENQUIRY_FROM_EMAIL` to an address Resend confirms is an authorized sender.
+   The receiving address is not automatically authorized as a sender.
+5. Add the three variables to Vercel Production and redeploy. Submit a safe
+   test enquiry from an owner-controlled mailbox; verify the notification
+   arrived at `reachout@enocite.com`, inspect its content and UTC timestamp,
+   and confirm Reply-To is the test sender. Do not claim delivery before this
+   check succeeds.
+
+The destination is enforced in the API: a missing or different
+`ENQUIRY_TO_EMAIL` prevents sending. Do not enable real enquiries until the
+sender is verified, the destination inbox is monitored, the privacy notice is
+reviewed, and the end-to-end test is accepted and checked in the mailbox.
 
 The endpoint has no mock-success mode: if the email service is unconfigured or
 rejects either message, it reports failure and does not show a success state.
+The internal notification includes the enquiry fields and server submission
+time in UTC; it uses the client's address as `Reply-To`, not as the sender.
 Validation and spam rejection can be tested without sending email. No Supabase
 or other enquiry database is configured or required.
 

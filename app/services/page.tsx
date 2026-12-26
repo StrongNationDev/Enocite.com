@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.socialPreviewImage,
-        width: 1200,
-        height: 630,
-        alt: "ENOCITE Wikipedia research and editorial services",
+        width: 600,
+        height: 573,
+        alt: "ENOCITE official logo",
       },
     ],
   },

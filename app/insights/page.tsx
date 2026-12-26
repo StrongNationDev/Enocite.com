@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site-config";
 
 const title = "Wikipedia Insights, Research and Editing Guides";
 const description =
-  "Practical ENOCITE explainers on Wikipedia notability, reliable sources, draft reviews, conflicts of interest and editorial processes.";
+  "Practical guides to Wikipedia article editing and creation, independent source research, notability, draft reviews, disclosure and deletion discussions.";
 const canonical = `${siteConfig.siteUrl}/insights/`;
 const socialImage = new URL(
   siteConfig.socialPreviewImage,
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: socialImage,
-        width: 1200,
-        height: 630,
-        alt: "ENOCITE insights on Wikipedia research and editorial standards",
+        width: 600,
+        height: 573,
+        alt: "ENOCITE official logo",
       },
     ],
   },
@@ -59,10 +59,11 @@ export default function InsightsPage() {
             <p className="eyebrow">Research, policy and editorial practice</p>
             <h1>Clear explanations for complex Wikipedia questions.</h1>
             <p className="insights-page-intro">
-              Explore practical guides to notability, source evaluation, draft
-              feedback, conflict-of-interest safeguards and community processes.
-              Each article identifies its English Wikipedia scope and links to
-              the official guidance it discusses.
+              Explore practical guides to article editing and creation,
+              notability, independent source research, draft feedback, paid
+              disclosure and community processes. Each article identifies its
+              English Wikipedia scope and links to the official guidance it
+              discusses.
             </p>
             <p className="insights-draft-notice">
               Articles marked “Editorial draft” are unpublished working drafts.

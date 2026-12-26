@@ -14,6 +14,8 @@ services:
 related:
   - what-makes-a-subject-eligible-for-wikipedia
   - reliable-independent-sources-wikipedia
+  - wikipedia-draft-review-workflow
+  - before-wikipedia-draft-submission
 references:
   - label: "Wikipedia:Articles for creation"
     url: "https://en.wikipedia.org/wiki/Wikipedia:Articles_for_creation"
@@ -57,6 +59,8 @@ An article should summarize what reliable published sources cover, not reproduce
 Articles for creation is a draft-review process. A draft can be revised and, where the process allows, submitted again. That is different from a published article being nominated for deletion, and it is not a guarantee that a later version will be accepted.
 
 The [Articles for creation page](https://en.wikipedia.org/wiki/Wikipedia:Articles_for_creation) describes the English Wikipedia draft process. Read the current notice and process guidance for the draft’s actual status and available next steps.
+
+For the distinct service workflow of turning feedback into a review plan, see [how a draft review works](/insights/wikipedia-draft-review-workflow/).
 
 ## A measured revision sequence
 

@@ -19,10 +19,10 @@ export default function Header() {
         >
           <Image
             className="brand-logo"
-            src="/images/brand/enocite-logo.svg"
-            alt="ENOCITE — Wikipedia research and editorial services"
+            src="/images/brand/original-enocite-logo.svg"
+            alt="ENOCITE logo"
             width={600}
-            height={120}
+            height={573}
             unoptimized
           />
         </Link>

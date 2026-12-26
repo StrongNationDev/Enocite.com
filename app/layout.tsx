@@ -47,17 +47,6 @@ export const metadata: Metadata = {
         },
       }
     : {}),
-  icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      {
-        url: "/images/brand/enocite-symbol.png",
-        type: "image/png",
-        sizes: "512x512",
-      },
-    ],
-    apple: "/images/brand/enocite-symbol.png",
-  },
   openGraph: {
     title: siteConfig.metadataTitle,
     description: siteConfig.metadataDescription,

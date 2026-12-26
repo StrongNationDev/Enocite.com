@@ -14,6 +14,8 @@ services:
 related:
   - reliable-independent-sources-wikipedia
   - wikipedia-draft-declined
+  - company-wikipedia-notability-assessment
+  - create-wikipedia-page-company
 references:
   - label: "Wikipedia:Notability"
     url: "https://en.wikipedia.org/wiki/Wikipedia:Notability"
@@ -54,9 +56,13 @@ There is no simple formula where a particular number of links, search results, a
 
 A detailed independent article can be more useful than many short mentions. A press release republished with little or no independent reporting remains subject-originated material, even if it appears on a media website. A source can also be reliable for a basic fact while being too brief or too connected to the subject to demonstrate significant coverage.
 
+For a closer look at that source distinction, see [why press releases alone do not establish notability](/insights/press-releases-wikipedia-notability/).
+
 ## Companies and organizations
 
 A company does not qualify merely because it operates successfully, has a polished website, serves many customers, or has issued news releases. The [English Wikipedia guideline for organizations and companies](https://en.wikipedia.org/wiki/Wikipedia:Notability_(organizations_and_companies)) provides additional context for evaluating business subjects. The exact sources still matter: independent, substantive coverage is different from product pages, company announcements, directories, or routine funding notices.
+
+The [company-specific assessment guide](/insights/company-wikipedia-notability-assessment/) applies this source-first approach to organizational coverage. If the question is how a page gets prepared, see [creating a Wikipedia page for a company](/insights/create-wikipedia-page-company/).
 
 Company-provided information may help confirm straightforward details in some contexts, but it cannot independently demonstrate that outside sources have treated the organization as notable. Where the source record is thin, a candid assessment should say so rather than stretch minor mentions into a case for an article.
 

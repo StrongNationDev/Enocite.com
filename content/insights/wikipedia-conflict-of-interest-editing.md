@@ -14,6 +14,7 @@ services:
 related:
   - wikipedia-draft-declined
   - what-makes-a-subject-eligible-for-wikipedia
+  - paid-wikipedia-editing-disclosure-checklist
 references:
   - label: "Wikipedia:Conflict of interest"
     url: "https://en.wikipedia.org/wiki/Wikipedia:Conflict_of_interest"
@@ -45,6 +46,8 @@ The [English Wikipedia conflict-of-interest guideline](https://en.wikipedia.org/
 Conflict-of-interest guidance and paid-contribution disclosure overlap, but they are not interchangeable. A person can have a conflict without being paid; paid work also brings disclosure duties under the Wikimedia Foundation’s [Terms of Use](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use).
 
 The Foundation’s terms require disclosure for paid contributions, including the employer, client, and affiliation, using a permitted disclosure method. The [English Wikipedia paid-contribution page](https://en.wikipedia.org/wiki/Wikipedia:Paid-contribution_disclosure) explains local guidance for applying those requirements. Check the current Terms of Use and applicable community instructions; this summary is not a substitute for them.
+
+For an operational checklist aimed at businesses commissioning work, see [paid Wikipedia editing disclosure](/insights/paid-wikipedia-editing-disclosure-checklist/).
 
 ## A transparent request is not a demand
 

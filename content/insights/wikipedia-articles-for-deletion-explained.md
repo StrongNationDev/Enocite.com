@@ -14,6 +14,7 @@ services:
 related:
   - what-makes-a-subject-eligible-for-wikipedia
   - reliable-independent-sources-wikipedia
+  - responding-to-wikipedia-afd-nomination
 references:
   - label: "Wikipedia:Articles for deletion"
     url: "https://en.wikipedia.org/wiki/Wikipedia:Articles_for_deletion"
@@ -45,6 +46,8 @@ The current English Wikipedia process page says discussions normally run for at 
 AfD is not decided by counting “keep” and “delete” comments. Participants are expected to explain how the evidence and applicable policy relate to the article. A closing administrator assesses the discussion for consensus; the result is not mechanically determined by the number of people on either side.
 
 The [deletion policy](https://en.wikipedia.org/wiki/Wikipedia:Deletion_policy) is the relevant English Wikipedia policy framework. The [notability guideline](https://en.wikipedia.org/wiki/Wikipedia:Notability) can be important where the concern is whether independent coverage supports a standalone article. Notability is not the only possible deletion issue.
+
+If you are connected to the subject, the separate guide to [responding to an AfD nomination](/insights/responding-to-wikipedia-afd-nomination/) focuses on organizing evidence and participating transparently.
 
 ## Evidence is more useful than promotion
 

@@ -27,7 +27,7 @@ export default function Home() {
         description: siteConfig.description,
         url: siteConfig.siteUrl,
         logo: new URL(
-          "/images/brand/enocite-logo.svg",
+          "/images/brand/original-enocite-logo.svg",
           siteConfig.siteUrl,
         ).toString(),
       },

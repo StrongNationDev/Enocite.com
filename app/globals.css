@@ -22,7 +22,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 6rem;
 }
 
@@ -219,7 +219,7 @@ textarea:focus-visible {
 
 .brand-logo {
   display: block;
-  width: 230px;
+  width: 58px;
   height: auto;
   flex: 0 0 auto;
 }
@@ -1091,7 +1091,8 @@ textarea:focus-visible {
 }
 
 .brand--footer .brand-logo {
-  padding: 7px;
+  width: 64px;
+  padding: 4px;
   background: var(--ivory);
 }
 
@@ -1721,6 +1722,33 @@ textarea:focus-visible {
   max-width: 760px;
 }
 
+.contact-direct-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.contact-direct-options a {
+  display: grid;
+  gap: 3px;
+  min-width: min(100%, 235px);
+  padding: 14px 16px;
+  border: 1px solid var(--stone);
+  background: var(--paper);
+}
+
+.contact-direct-options a span {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.contact-direct-options a strong {
+  color: var(--forest);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
 .form-field label span {
   color: var(--muted);
   font-weight: 400;
@@ -1998,7 +2026,7 @@ textarea:focus-visible {
   }
 
   .brand-logo {
-    width: min(230px, calc(100vw - 149px));
+    width: 50px;
   }
 
   .service-directory-hero,

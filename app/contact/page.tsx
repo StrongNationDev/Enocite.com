@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.socialPreviewImage,
-        width: 1200,
-        height: 630,
-        alt: "ENOCITE Wikipedia research and editorial services",
+        width: 600,
+        height: 573,
+        alt: "ENOCITE official logo",
       },
     ],
   },
@@ -51,6 +51,23 @@ export default function ContactPage() {
               outline and we can clarify whether the requested work fits the
               evidence and an appropriate disclosure process.
             </p>
+            <div className="contact-direct-options" aria-label="Direct contact">
+              <a href={`mailto:${siteConfig.contactEmail}`}>
+                <span>Email ENOCITE</span>
+                <strong>{siteConfig.contactEmail}</strong>
+              </a>
+              {siteConfig.whatsappContacts.map((contact) => (
+                <a
+                  href={contact.href}
+                  key={contact.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span>{contact.label}</span>
+                  <strong>{contact.displayNumber}</strong>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
         <ConsultationForm />

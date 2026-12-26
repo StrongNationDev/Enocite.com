@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   createContext,
   Suspense,
@@ -276,7 +277,7 @@ export function AnalyticsProvider({
               Optional Google Analytics measures page visits and selected
               website interactions. It stays off unless you allow it. Enquiry
               details are never sent to analytics.{" "}
-              <a href="/privacy-policy/">Read the privacy policy</a>.
+              <Link href="/privacy-policy/">Read the privacy policy</Link>.
             </p>
           </div>
           <div className="analytics-consent__actions">

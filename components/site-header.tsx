@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import Image from "next/image";
 import { navigation, siteConfig } from "@/lib/site-config";
 
 export default function Header() {
@@ -12,17 +13,18 @@ export default function Header() {
       <div className="container header-inner">
         <Link
           className="brand"
-          href="#home"
+          href="/#home"
           aria-label={`${siteConfig.brandName} home`}
           onClick={() => setMenuOpen(false)}
         >
-          <span className="brand-mark" aria-hidden="true">
-            E
-          </span>
-          <span>
-            <span className="brand-name">{siteConfig.brandName}</span>
-            <span className="brand-descriptor">{siteConfig.descriptor}</span>
-          </span>
+          <Image
+            className="brand-logo"
+            src="/images/brand/enocite-logo.svg"
+            alt="ENOCITE — Wikipedia research and editorial services"
+            width={600}
+            height={120}
+            unoptimized
+          />
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -33,7 +35,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <Link className="button header-cta" href="#contact">
+        <Link className="button header-cta" href="/contact/">
           Request an assessment
         </Link>
 
@@ -43,6 +45,9 @@ export default function Header() {
             type="button"
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             onClick={() => setMenuOpen((open) => !open)}
           >
             <span className="menu-icon" aria-hidden="true" />
@@ -63,7 +68,7 @@ export default function Header() {
                   {item.label}
                 </Link>
               ))}
-              <Link href="#contact" onClick={() => setMenuOpen(false)}>
+              <Link href="/contact/" onClick={() => setMenuOpen(false)}>
                 Request an assessment
               </Link>
             </nav>

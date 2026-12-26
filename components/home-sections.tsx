@@ -1,88 +1,53 @@
 import Link from "next/link";
+import { servicePages } from "@/lib/service-content";
+import {
+  serviceContactHref,
+  type ServiceSlug,
+} from "@/lib/service-options";
+import InsightCard from "@/components/insight-card";
+import { getInsightArticleSummaries } from "@/lib/insights";
 
 const situations = [
   {
     title: "Considering a Wikipedia article",
     description:
       "Understand the available independent coverage before investing in drafting or submission.",
+    service: "wikipedia-notability-assessment",
   },
   {
     title: "A draft has been declined",
     description:
       "Review the feedback, sourcing and policy concerns to identify constructive next steps.",
+    service: "wikipedia-draft-review",
   },
   {
     title: "An article is at risk of deletion",
     description:
       "Organise relevant evidence and understand the editorial discussion without promises about its outcome.",
+    service: "wikipedia-deletion-consultation",
   },
   {
     title: "An existing article needs attention",
     description:
       "Get a policy-aware review of sourcing, neutrality, accuracy or structure.",
+    service: "wikipedia-article-improvement",
   },
   {
     title: "You need better source research",
     description:
       "Identify and assess independent coverage that may be relevant to the subject.",
+    service: "source-research",
   },
   {
     title: "You are unsure where you stand",
     description:
       "Start with a measured assessment, including an honest view if the evidence is not sufficient.",
   },
-];
-
-const services = [
-  {
-    number: "01",
-    title: "Notability and eligibility assessment",
-    description:
-      "A structured review of the subject and available coverage to understand how the evidence may relate to relevant Wikipedia standards.",
-    involves:
-      "Subject context, source review and clear findings with practical next steps.",
-  },
-  {
-    number: "02",
-    title: "Independent source research",
-    description:
-      "Research focused on finding and evaluating coverage independent of the subject.",
-    involves:
-      "A considered source set with notes on independence, reliability and depth.",
-  },
-  {
-    number: "03",
-    title: "Article drafting and development",
-    description:
-      "Neutral, source-led draft development where the available evidence supports taking that step.",
-    involves:
-      "An encyclopedic structure and properly attributed, verifiable claims.",
-  },
-  {
-    number: "04",
-    title: "Existing article editing",
-    description:
-      "Editorial review and proposed improvements to sourcing, clarity, neutrality or organisation.",
-    involves:
-      "A scoped review and transparent edits or recommendations.",
-  },
-  {
-    number: "05",
-    title: "Declined draft and AfD review",
-    description:
-      "A review of draft feedback or an Articles for Deletion discussion and the evidence involved.",
-    involves:
-      "Policy-aware analysis and options for responding constructively.",
-  },
-  {
-    number: "06",
-    title: "Editorial consultation and monitoring",
-    description:
-      "Ongoing guidance for questions about policy, conflict of interest or article changes.",
-    involves:
-      "A clearly agreed scope for advice and editorial support.",
-  },
-];
+] satisfies readonly {
+  title: string;
+  description: string;
+  service?: ServiceSlug;
+}[];
 
 const steps = [
   {
@@ -110,13 +75,6 @@ const steps = [
     description:
       "Share the findings, limitations and a recommendation without guaranteeing an outcome.",
   },
-];
-
-const insights = [
-  "What makes a subject eligible for Wikipedia?",
-  "What counts as an independent, reliable source?",
-  "Why Wikipedia drafts may be declined",
-  "Understanding Articles for Deletion",
 ];
 
 const faqs = [
@@ -169,20 +127,24 @@ export function Hero() {
         <div className="hero-copy">
           <p className="eyebrow">Independent research. Editorial clarity.</p>
           <h1>
-            Research-led Wikipedia guidance.{" "}
-            <em>Informed editorial decisions.</em>
+            Wikipedia research and editing.{" "}
+            <em>Evidence-led editorial decisions.</em>
           </h1>
           <p className="hero-description">
-            ENOCITE provides independent research, notability assessments and
-            professional editorial support for people and organisations
-            navigating Wikipedia&apos;s standards.
+            ENOCITE takes on article research, drafting and substantive editing,
+            alongside notability assessments and policy-aware consultancy. We
+            start with independent sources and explain what the evidence can
+            support.
           </p>
           <div className="hero-actions">
-            <Link className="button button--copper" href="#contact">
-              Request a notability assessment <span aria-hidden="true">→</span>
+            <Link
+              className="button button--copper"
+              href={serviceContactHref("wikipedia-article-editing")}
+            >
+              Discuss article editing <span aria-hidden="true">→</span>
             </Link>
-            <Link className="button button--outline" href="#services">
-              Explore our services
+            <Link className="button button--outline" href="/services/">
+              Explore all services
             </Link>
           </div>
           <p className="hero-disclaimer">
@@ -285,7 +247,14 @@ export function Situations() {
               </span>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
-              <Link className="text-link" href="#contact">
+              <Link
+                className="text-link"
+                href={
+                  item.service
+                    ? serviceContactHref(item.service)
+                    : "/contact/"
+                }
+              >
                 Discuss your situation <span aria-hidden="true">→</span>
               </Link>
             </article>
@@ -302,22 +271,24 @@ export function ServicesOverview() {
       <div className="container">
         <div className="section-heading">
           <p className="eyebrow">Research and editorial support</p>
-          <h2>Practical guidance across the editorial process.</h2>
+          <h2>Research, drafting and editing across the editorial process.</h2>
           <p>
-            The right service depends on your evidence, goals and circumstances.
-            We begin by understanding the scope rather than assuming a
-            particular outcome.
+            ENOCITE can perform substantive source research, article drafting
+            and editing, as well as assessments and policy-aware guidance. The
+            right scope depends on the evidence and your circumstances.
           </p>
         </div>
         <div className="service-grid">
-          {services.map((service) => (
-            <article className="service-card" key={service.number}>
-              <span className="service-index">SERVICE / {service.number}</span>
+          {servicePages.map((service, index) => (
+            <article className="service-card" key={service.slug}>
+              <span className="service-index">
+                SERVICE / {String(index + 1).padStart(2, "0")}
+              </span>
               <h3>{service.title}</h3>
-              <p>{service.description}</p>
-              <p>{service.involves}</p>
-              <Link className="text-link" href="#contact">
-                Discuss this service <span aria-hidden="true">→</span>
+              <p>{service.cardDescription}</p>
+              <p>{service.deliverables[0]}</p>
+              <Link className="text-link" href={`/services/${service.slug}/`}>
+                Explore this service <span aria-hidden="true">→</span>
               </Link>
             </article>
           ))}
@@ -414,6 +385,10 @@ export function EditorialIndependence() {
           We support informed, policy-aware decisions. Final editorial
           decisions remain with Wikipedia&apos;s volunteer community and
           applicable processes.
+          <div className="independence-links">
+            <Link href="/transparency/">Our transparency commitments</Link>
+            <Link href="/editorial-standards/">Editorial standards</Link>
+          </div>
         </aside>
       </div>
     </section>
@@ -421,6 +396,8 @@ export function EditorialIndependence() {
 }
 
 export function InsightsPreview() {
+  const articles = getInsightArticleSummaries().slice(0, 4);
+
   return (
     <section className="section insights-section" id="insights">
       <div className="container">
@@ -428,18 +405,20 @@ export function InsightsPreview() {
           <p className="eyebrow">Insights and guidance</p>
           <h2>Useful questions deserve considered answers.</h2>
           <p>
-            Educational articles are being prepared. These topics are previews,
-            not published articles.
+            Practical explainers connect Wikipedia policy and process to
+            research and editorial decisions. Drafts are clearly marked until
+            review is complete.
           </p>
         </div>
         <div className="insight-grid">
-          {insights.map((title) => (
-            <article className="insight-card" key={title}>
-              <span className="insight-label">Coming soon</span>
-              <h3>{title}</h3>
-              <p className="insight-note">Article preview — not yet published</p>
-            </article>
+          {articles.map((article) => (
+            <InsightCard article={article} key={article.slug} />
           ))}
+        </div>
+        <div className="insights-preview-link">
+          <Link className="text-link" href="/insights/">
+            Explore all insights <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>
@@ -486,7 +465,7 @@ export function FinalCta() {
             of your requirements.
           </p>
         </div>
-        <Link className="button button--copper" href="#contact">
+        <Link className="button button--copper" href="/contact/">
           Discuss your project <span aria-hidden="true">→</span>
         </Link>
       </div>

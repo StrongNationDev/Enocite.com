@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="120" viewBox="0 0 600 120" fill="none">
+  <title>ENOCITE — Wikipedia research and editorial services</title>
+  <g aria-hidden="true">
+    <path d="M16 14h18v92H16zM16 14h92v18H16zM16 51h72v18H16zM16 88h92v18H16z" fill="#153D36"/>
+    <path d="M88 51h20v18H88z" fill="#B87545"/>
+  </g>
+  <text x="142" y="69" fill="#153D36" font-family="Georgia, 'Times New Roman', serif" font-size="54" letter-spacing="8">ENOCITE</text>
+  <path d="M145 84h386" stroke="#A8B9A5" stroke-width="1"/>
+  <text x="145" y="103" fill="#59645F" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="2.1">WIKIPEDIA RESEARCH &amp; EDITORIAL SERVICES</text>
+</svg>

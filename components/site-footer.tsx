@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { navigation, siteConfig } from "@/lib/site-config";
+import { AnalyticsPreferencesButton } from "@/components/analytics-provider";
 
 export default function Footer() {
   return (
@@ -9,16 +11,17 @@ export default function Footer() {
           <div className="footer-about">
             <Link
               className="brand brand--footer"
-              href="#home"
+              href="/#home"
               aria-label={`${siteConfig.brandName} home`}
             >
-              <span className="brand-mark" aria-hidden="true">
-                E
-              </span>
-              <span>
-                <span className="brand-name">{siteConfig.brandName}</span>
-                <span className="brand-descriptor">{siteConfig.descriptor}</span>
-              </span>
+              <Image
+                className="brand-logo"
+                src="/images/brand/enocite-logo.svg"
+                alt="ENOCITE — Wikipedia research and editorial services"
+                width={600}
+                height={120}
+                unoptimized
+              />
             </Link>
             <p>{siteConfig.description}</p>
           </div>
@@ -36,24 +39,48 @@ export default function Footer() {
             <h2>Services</h2>
             <ul>
               <li>
-                <Link href="#services">Notability assessment</Link>
+                <Link href="/services/">All services</Link>
               </li>
               <li>
-                <Link href="#services">Source research</Link>
+                <Link href="/services/wikipedia-article-editing/">
+                  Wikipedia article editing
+                </Link>
               </li>
               <li>
-                <Link href="#services">Article drafting and editing</Link>
+                <Link href="/services/wikipedia-article-creation/">
+                  Article creation
+                </Link>
               </li>
               <li>
-                <Link href="#services">Draft and AfD review</Link>
+                <Link href="/services/wikipedia-notability-assessment/">
+                  Notability assessment
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/wikipedia-draft-review/">
+                  Draft review
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/wikipedia-article-improvement/">
+                  Article improvement
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/wikipedia-deletion-consultation/">
+                  Deletion consultation
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/source-research/">Source research</Link>
               </li>
             </ul>
           </nav>
           <div className="footer-column">
-            <h2>Contact &amp; policies</h2>
+            <h2>Contact &amp; information</h2>
             <ul>
               <li>
-                <Link href="#contact">Contact ENOCITE</Link>
+                <Link href="/contact/">Contact ENOCITE</Link>
               </li>
               {siteConfig.contactEmail && (
                 <li>
@@ -62,8 +89,22 @@ export default function Footer() {
                   </a>
                 </li>
               )}
-              <li>Privacy policy — to be prepared</li>
-              <li>Terms of service — to be prepared</li>
+              <li>
+                <Link href="/how-it-works/">How it works</Link>
+              </li>
+              <li>
+                <Link href="/editorial-standards/">Editorial standards</Link>
+              </li>
+              <li>
+                <Link href="/transparency/">Transparency</Link>
+              </li>
+              <li>
+                <Link href="/privacy-policy/">Privacy policy</Link>
+              </li>
+              <li>
+                <Link href="/terms-of-service/">Terms of service</Link>
+              </li>
+              <AnalyticsPreferencesButton />
             </ul>
           </div>
         </div>

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Header from "@/components/site-header";
 import Footer from "@/components/site-footer";
 import {
@@ -16,27 +15,31 @@ import {
 import ConsultationForm from "@/components/consultation-form";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: siteConfig.metadataTitle,
-  description: siteConfig.metadataDescription,
-  alternates: siteConfig.siteUrl
-    ? { canonical: `${siteConfig.siteUrl}/` }
-    : undefined,
-  openGraph: {
-    title: siteConfig.metadataTitle,
-    description: siteConfig.metadataDescription,
-    siteName: siteConfig.brandName,
-    type: "website",
-  },
-};
-
 export default function Home() {
+  const organizationId = `${siteConfig.siteUrl}/#organization`;
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.brandName,
-    description: siteConfig.description,
-    ...(siteConfig.siteUrl ? { url: siteConfig.siteUrl } : {}),
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": organizationId,
+        name: siteConfig.brandName,
+        description: siteConfig.description,
+        url: siteConfig.siteUrl,
+        logo: new URL(
+          "/images/brand/enocite-logo.svg",
+          siteConfig.siteUrl,
+        ).toString(),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.siteUrl}/#website`,
+        name: siteConfig.brandName,
+        url: siteConfig.siteUrl,
+        inLanguage: "en",
+        publisher: { "@id": organizationId },
+      },
+    ],
   };
 
   return (
@@ -58,7 +61,9 @@ export default function Home() {
       <Footer />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
       />
     </>
   );

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 
 export default function robots(): MetadataRoute.Robots {
-  if (!siteConfig.siteUrl) {
+  if (!siteConfig.siteUrl || process.env.VERCEL_ENV === "preview") {
     return {
       rules: {
         userAgent: "*",
@@ -15,6 +15,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/api/"],
     },
     sitemap: `${siteConfig.siteUrl}/sitemap.xml`,
   };

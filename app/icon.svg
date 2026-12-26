@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#153d36"/>
-  <path d="M20 14h29v6H27v9h19v6H27v9h22v6H20z" fill="#f7f4ec"/>
-  <path d="M48 14v6h-6z" fill="#b87545"/>
+  <title>ENOCITE</title>
+  <path d="M8 7h11v50H8zM8 7h49v11H8zM8 26h39v11H8zM8 46h49v11H8z" fill="#153D36" />
+  <path d="M40 26h17v11H40z" fill="#B87545" />
 </svg>

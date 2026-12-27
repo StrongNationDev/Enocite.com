@@ -395,6 +395,26 @@ export function EditorialIndependence() {
   );
 }
 
+export function ClientFeedbackPreview() {
+  return (
+    <section className="client-feedback-promo">
+      <div className="container client-feedback-promo-inner">
+        <div>
+          <p className="eyebrow">Client experience</p>
+          <h2>Built on Professional Relationships</h2>
+          <p>
+            Quality work, dependable delivery and clear communication remain
+            central to every client engagement.
+          </p>
+        </div>
+        <Link className="text-link" href="/client-feedback/">
+          Read Client Feedback <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 export function InsightsPreview() {
   const articles = getInsightArticleSummaries().slice(0, 4);
 

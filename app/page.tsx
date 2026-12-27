@@ -3,6 +3,7 @@ import Footer from "@/components/site-footer";
 import {
   About,
   AssessmentProcess,
+  ClientFeedbackPreview,
   EditorialIndependence,
   Faq,
   FinalCta,
@@ -53,6 +54,7 @@ export default function Home() {
         <AssessmentProcess />
         <About />
         <EditorialIndependence />
+        <ClientFeedbackPreview />
         <InsightsPreview />
         <Faq />
         <FinalCta />

@@ -27,6 +27,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     })),
     {
+      url: `${siteConfig.siteUrl}/client-feedback/`,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
       url: `${siteConfig.siteUrl}/insights/`,
       changeFrequency: "monthly",
       priority: 0.7,

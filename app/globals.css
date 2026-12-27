@@ -2616,6 +2616,178 @@ textarea:focus-visible {
   gap: 8px;
 }
 
+.client-feedback-promo {
+  padding-block: 58px;
+  background: var(--paper);
+}
+
+.client-feedback-promo-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.client-feedback-promo h2 {
+  margin: 0;
+  color: var(--forest);
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.client-feedback-promo p:last-child {
+  max-width: 620px;
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.client-feedback-hero {
+  padding-block: 48px 72px;
+  background: var(--ivory);
+}
+
+.client-feedback-hero .eyebrow {
+  margin-top: 40px;
+}
+
+.client-feedback-hero h1 {
+  max-width: 900px;
+  margin: 0;
+  color: var(--forest);
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+.client-feedback-intro {
+  max-width: 800px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.client-feedback-intro p {
+  margin: 0 0 14px;
+}
+
+.client-feedback-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.client-feedback-section {
+  background: var(--paper);
+}
+
+.client-feedback-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.client-feedback-card {
+  display: flex;
+  min-width: 0;
+  min-height: 240px;
+  flex-direction: column;
+  padding: 30px;
+  border: 1px solid var(--stone);
+  border-top: 2px solid var(--copper);
+  background: var(--white);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.client-feedback-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--sage);
+}
+
+.client-feedback-card blockquote {
+  margin: 0;
+}
+
+.client-feedback-card blockquote p {
+  margin: 0;
+  color: var(--charcoal);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.client-feedback-card > footer {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.client-feedback-card cite {
+  color: var(--forest);
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-style: normal;
+}
+
+.client-feedback-card > footer span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.client-feedback-rating {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 18px;
+  color: var(--copper-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.client-feedback-rating span:first-child {
+  letter-spacing: 0.12em;
+}
+
+.client-feedback-cta {
+  padding-block: 68px;
+  background: var(--forest);
+  color: var(--white);
+}
+
+.client-feedback-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.client-feedback-cta .eyebrow {
+  color: #d29a72;
+}
+
+.client-feedback-cta h2 {
+  max-width: 760px;
+  margin: 0;
+  color: var(--white);
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+}
+
+.client-feedback-cta > .container > div > p:last-child {
+  max-width: 700px;
+  margin: 14px 0 0;
+  color: rgb(255 254 250 / 82%);
+}
+
 @media (max-width: 1050px) {
   .information-card-grid--steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2629,6 +2801,14 @@ textarea:focus-visible {
 
   .information-card-grid--steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .client-feedback-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .client-feedback-card {
+    min-height: 0;
   }
 }
 
@@ -2662,6 +2842,57 @@ textarea:focus-visible {
   .information-card-grid--steps,
   .information-links {
     grid-template-columns: 1fr;
+  }
+
+  .client-feedback-promo {
+    padding-block: 48px;
+  }
+
+  .client-feedback-promo-inner,
+  .client-feedback-cta-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .client-feedback-promo h2 {
+    font-size: clamp(1.8rem, 9vw, 2.35rem);
+  }
+
+  .client-feedback-hero {
+    padding-block: 36px 55px;
+  }
+
+  .client-feedback-hero .eyebrow {
+    margin-top: 31px;
+  }
+
+  .client-feedback-hero h1 {
+    font-size: clamp(2.5rem, 11vw, 3.2rem);
+  }
+
+  .client-feedback-intro {
+    font-size: 1rem;
+  }
+
+  .client-feedback-section.section {
+    padding-block: 62px;
+  }
+
+  .client-feedback-grid {
+    gap: 15px;
+  }
+
+  .client-feedback-card {
+    padding: 23px;
+  }
+
+  .client-feedback-cta {
+    padding-block: 56px;
+  }
+
+  .client-feedback-cta .button {
+    width: 100%;
   }
 
   .information-cta-inner {
